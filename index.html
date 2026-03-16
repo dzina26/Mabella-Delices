@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mabella'Délices — Gâteaux & Donuts à Lomé</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brun:       #1C1008;
+      --brun2:      #261608;
+      --brun3:      #321E0A;
+      --brun-card:  #2A1A08;
+      --bord:       #3D2510;
+      --rose:       #FF6B9D;
+      --rose2:      #FF3D7F;
+      --jaune:      #FFD93D;
+      --vert:       #6BCB77;
+      --or:         #FFB347;
+      --txt:        #FFF5EC;
+      --soft:       #C4997A;
+      --radius:     18px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--brun);
+      color: var(--txt);
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ======= WHATSAPP FLOTTANT ======= */
+    .wa-float {
+      position: fixed;
+      bottom: 1.5rem; right: 1.5rem;
+      z-index: 300;
+      display: flex; align-items: center; gap: 0.6rem;
+      background: #25D366;
+      color: #fff;
+      text-decoration: none;
+      padding: 0.75rem 1.25rem 0.75rem 0.85rem;
+      border-radius: 40px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: bounceIn 0.6s 1s ease both;
+    }
+    .wa-float:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 30px rgba(37,211,102,0.5); }
+    .wa-float svg { width: 22px; height: 22px; fill: #fff; flex-shrink: 0; }
+    @keyframes bounceIn { from{opacity:0;transform:scale(0.5)} 80%{transform:scale(1.1)} to{opacity:1;transform:scale(1)} }
+
+    /* ======= NAV ======= */
+    nav {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(28,16,8,0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--bord);
+      height: 64px;
+      display: flex; align-items: center;
+      padding: 0 1.25rem;
+      gap: 0.75rem;
+    }
+    .nav-logo { text-decoration: none; display: flex; flex-direction: column; }
+    .nav-logo-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--txt); line-height: 1; }
+    .nav-logo-name span { color: var(--rose); }
+    .nav-logo-sub { font-size: 0.6rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--soft); }
+    .nav-location {
+      display: flex; align-items: center; gap: 0.3rem;
+      font-size: 0.72rem; color: var(--soft);
+      background: var(--brun2);
+      border: 1px solid var(--bord);
+      padding: 4px 10px; border-radius: 20px;
+    }
+    .nav-location svg { width: 11px; height: 11px; fill: none; stroke: var(--or); stroke-width: 2.5; }
+    .nav-right { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; }
+    .nav-links { display: none; list-style: none; gap: 0.1rem; }
+    .nav-links a { color: var(--soft); text-decoration: none; font-size: 0.82rem; font-weight: 600; padding: 0.4rem 0.75rem; border-radius: 8px; transition: color 0.2s, background 0.2s; }
+    .nav-links a:hover { color: var(--txt); background: var(--brun3); }
+    .btn-nav-wa {
+      display: flex; align-items: center; gap: 0.4rem;
+      background: #25D366; color: #fff; text-decoration: none;
+      padding: 0.48rem 1rem; border-radius: 20px;
+      font-size: 0.8rem; font-weight: 700;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-nav-wa:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(37,211,102,0.4); }
+    .btn-nav-wa svg { width: 14px; height: 14px; fill: #fff; }
+    @media (min-width: 640px) { .nav-links { display: flex; } }
+
+    /* ======= HERO ======= */
+    .hero {
+      position: relative; z-index: 1;
+      padding: 3rem 1.25rem 3.5rem;
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center;
+    }
+    .hero-flag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--brun3); border: 1px solid var(--bord);
+      border-radius: 20px; padding: 5px 12px;
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.5px; color: var(--or);
+      margin-bottom: 1.25rem; width: fit-content;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 7vw, 3.8rem);
+      font-weight: 900; line-height: 1.1;
+      letter-spacing: -0.5px;
+      margin-bottom: 1rem;
+    }
+    .hero h1 .hi { color: var(--rose); font-style: italic; }
+    .hero h1 .hi2 { color: var(--jaune); }
+    .hero-desc {
+      font-size: 0.95rem; color: var(--soft); line-height: 1.75;
+      margin-bottom: 1.75rem; font-weight: 500; max-width: 480px;
+    }
+    .hero-desc strong { color: var(--txt); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
+    .btn-rose {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--rose); color: #fff; border: none;
+      padding: 0.9rem 1.75rem; border-radius: 40px;
+      font-family: 'Nunito', sans-serif; font-size: 0.92rem; font-weight: 800;
+      cursor: pointer; text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn-rose:hover { background: var(--rose2); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(255,107,157,0.4); }
+    .btn-rose svg { width: 16px; height: 16px; fill: #fff; }
+    .btn-brun {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--brun3); color: var(--txt); border: 1px solid var(--bord);
+      padding: 0.9rem 1.75rem; border-radius: 40px;
+      font-family: 'Nunito', sans-serif; font-size: 0.92rem; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-brun:hover { background: var(--brun-card); border-color: var(--rose); }
+
+    /* badges hero */
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .hbadge {
+      display: flex; align-items: center; gap: 0.4rem;
+      background: var(--brun2); border: 1px solid var(--bord);
+      padding: 6px 12px; border-radius: 20px;
+      font-size: 0.75rem; font-weight: 600; color: var(--soft);
+    }
+    .hbadge svg { width: 13px; height: 13px; fill: none; stroke: var(--or); stroke-width: 2.5; }
+    .hbadge.active { border-color: var(--rose); color: var(--rose); background: rgba(255,107,157,0.08); }
+    .hbadge.active svg { stroke: var(--rose); }
+
+    /* hero image */
+    .hero-visual { position: relative; }
+    .hero-img-main {
+      width: 100%; height: 320px; object-fit: cover;
+      border-radius: var(--radius); border: 2px solid var(--bord);
+      display: block;
+    }
+    .hero-img-badge {
+      position: absolute; bottom: 1rem; left: 1rem; right: 1rem;
+      background: rgba(28,16,8,0.9); backdrop-filter: blur(10px);
+      border: 1px solid var(--bord); border-radius: 14px;
+      padding: 0.85rem 1rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .hib-left { display: flex; flex-direction: column; gap: 2px; }
+    .hib-title { font-weight: 800; font-size: 0.9rem; color: var(--txt); }
+    .hib-sub { font-size: 0.72rem; color: var(--soft); }
+    .hib-price { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--jaune); }
+
+    @media (min-width: 820px) {
+      .hero { grid-template-columns: 1fr 1fr; padding: 4rem 2rem 4rem; }
+      .hero-img-main { height: 440px; }
+    }
+
+    /* ======= RUBAN ======= */
+    .ribbon {
+      background: var(--rose); padding: 0.8rem 0; overflow: hidden;
+    }
+    .ribbon-track {
+      display: flex; gap: 2.5rem; animation: slide 14s linear infinite; white-space: nowrap;
+    }
+    .ribbon-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.78rem; font-weight: 800;
+      letter-spacing: 0.5px; color: #fff; flex-shrink: 0;
+    }
+    .ribbon-dot { width: 5px; height: 5px; background: rgba(255,255,255,0.5); border-radius: 50%; }
+    @keyframes slide { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ======= PRODUITS ======= */
+    .section {
+      position: relative; z-index: 1;
+      padding: 4rem 1.25rem; max-width: 1100px; margin: 0 auto;
+    }
+    .sec-top { margin-bottom: 2.5rem; }
+    .sec-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--or);
+      margin-bottom: 0.5rem;
+    }
+    .sec-eyebrow::before { content: ''; width: 20px; height: 2px; background: var(--or); border-radius: 2px; }
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 700; line-height: 1.15;
+    }
+    .sec-title span { color: var(--rose); font-style: italic; }
+    .sec-sub { font-size: 0.88rem; color: var(--soft); margin-top: 0.5rem; line-height: 1.7; font-weight: 500; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .product-card {
+      background: var(--brun-card);
+      border: 1px solid var(--bord);
+      border-radius: var(--radius); overflow: hidden;
+      transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+      cursor: pointer;
+    }
+    .product-card:hover { transform: translateY(-5px); border-color: var(--rose); box-shadow: 0 16px 40px rgba(255,107,157,0.15); }
+    .product-img-wrap { position: relative; height: 220px; overflow: hidden; }
+    .product-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .product-card:hover .product-img { transform: scale(1.06); }
+    .product-ribbon {
+      position: absolute; top: 0.85rem; left: 0.85rem;
+      font-size: 0.65rem; font-weight: 800; letter-spacing: 1px;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 20px;
+    }
+    .product-ribbon.hot { background: var(--rose); color: #fff; }
+    .product-ribbon.new { background: var(--jaune); color: #1C1008; }
+    .product-ribbon.special { background: var(--vert); color: #1C1008; }
+
+    /* prix visible en overlay */
+    .product-price-overlay {
+      position: absolute; bottom: 0.85rem; right: 0.85rem;
+      background: rgba(28,16,8,0.92); backdrop-filter: blur(6px);
+      border: 1px solid var(--bord); border-radius: 10px;
+      padding: 4px 10px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700; color: var(--jaune);
+    }
+
+    .product-body { padding: 1.1rem; }
+    .product-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--txt); margin-bottom: 0.3rem; }
+    .product-desc { font-size: 0.8rem; color: var(--soft); line-height: 1.6; font-weight: 500; margin-bottom: 1rem; }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .product-price-main { display: flex; flex-direction: column; }
+    .product-price-amount { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--jaune); line-height: 1; }
+    .product-price-label { font-size: 0.65rem; color: var(--soft); font-weight: 600; letter-spacing: 0.5px; }
+    .btn-commander {
+      display: flex; align-items: center; gap: 0.4rem;
+      background: var(--rose); color: #fff; border: none;
+      padding: 0.55rem 1rem; border-radius: 20px;
+      font-family: 'Nunito', sans-serif; font-size: 0.8rem; font-weight: 800;
+      cursor: pointer; transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .btn-commander:hover { background: var(--rose2); transform: translateY(-1px); }
+    .btn-commander svg { width: 14px; height: 14px; fill: #fff; }
+
+    /* ======= SECTION LOMÉ ======= */
+    .lome-section {
+      position: relative; z-index: 1;
+      background: var(--brun2);
+      border-top: 1px solid var(--bord); border-bottom: 1px solid var(--bord);
+      padding: 3.5rem 1.25rem;
+    }
+    .lome-inner { max-width: 1100px; margin: 0 auto; }
+    .lome-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+    .lome-card {
+      background: var(--brun3); border: 1px solid var(--bord);
+      border-radius: var(--radius); padding: 1.25rem; text-align: center;
+    }
+    .lome-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 700; color: var(--rose); line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .lome-label { font-size: 0.82rem; color: var(--soft); font-weight: 600; line-height: 1.4; }
+
+    /* zones de livraison */
+    .zones { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .zone-tag {
+      background: var(--brun3); border: 1px solid var(--bord);
+      padding: 5px 12px; border-radius: 20px;
+      font-size: 0.75rem; font-weight: 700; color: var(--soft);
+      display: flex; align-items: center; gap: 0.3rem;
+    }
+    .zone-tag svg { width: 11px; height: 11px; fill: none; stroke: var(--vert); stroke-width: 2.5; }
+    .zone-tag.active { border-color: var(--vert); color: var(--vert); background: rgba(107,203,119,0.08); }
+
+    /* ======= COMMANDE PERSONNALISÉE ======= */
+    .custom-section {
+      position: relative; z-index: 1;
+      padding: 4rem 1.25rem; max-width: 1100px; margin: 0 auto;
+    }
+    .custom-inner {
+      background: var(--brun-card); border: 1px solid var(--bord);
+      border-radius: 24px; overflow: hidden;
+      display: grid; grid-template-columns: 1fr;
+    }
+    .custom-img { width: 100%; height: 280px; object-fit: cover; object-position: center 40%; display: block; }
+    .custom-body { padding: 2rem 1.5rem; }
+    .custom-body p { font-size: 0.88rem; color: var(--soft); line-height: 1.75; font-weight: 500; margin-bottom: 1.5rem; }
+    .custom-steps { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.5rem; }
+    .custom-step { display: flex; align-items: flex-start; gap: 0.85rem; }
+    .cstep-num {
+      width: 26px; height: 26px; flex-shrink: 0;
+      border-radius: 50%; background: var(--rose);
+      color: #fff; font-size: 0.72rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cstep-txt { font-size: 0.83rem; color: var(--soft); font-weight: 500; line-height: 1.5; }
+    .cstep-txt strong { color: var(--txt); font-weight: 700; display: block; margin-bottom: 1px; }
+    @media (min-width: 768px) {
+      .custom-inner { grid-template-columns: 1fr 1fr; }
+      .custom-img { height: 100%; }
+    }
+
+    /* ======= TEMOIGNAGES ======= */
+    .temoignages-section {
+      position: relative; z-index: 1;
+      background: var(--brun2);
+      border-top: 1px solid var(--bord);
+      padding: 4rem 1.25rem;
+    }
+    .temo-inner { max-width: 1100px; margin: 0 auto; }
+    .temo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+    .temo-card {
+      background: var(--brun-card); border: 1px solid var(--bord);
+      border-radius: var(--radius); padding: 1.25rem;
+    }
+    .temo-stars { color: var(--jaune); font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 0.75rem; }
+    .temo-text { font-size: 0.85rem; color: var(--soft); line-height: 1.7; font-weight: 500; font-style: italic; margin-bottom: 1rem; }
+    .temo-text::before { content: '"'; font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--rose); line-height: 0; vertical-align: -0.5rem; margin-right: 2px; }
+    .temo-author { display: flex; align-items: center; gap: 0.6rem; }
+    .temo-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--brun3); border: 2px solid var(--bord);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.82rem; color: var(--rose);
+      flex-shrink: 0;
+    }
+    .temo-name { font-size: 0.82rem; font-weight: 700; color: var(--txt); }
+    .temo-lieu { font-size: 0.7rem; color: var(--soft); }
+
+    /* ======= CONTACT ======= */
+    .contact-section {
+      position: relative; z-index: 1;
+      padding: 4rem 1.25rem; max-width: 700px; margin: 0 auto; text-align: center;
+    }
+    .contact-section p { font-size: 0.9rem; color: var(--soft); line-height: 1.75; font-weight: 500; margin-bottom: 2rem; }
+    .contact-btns { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-bottom: 2rem; }
+    .btn-wa-big {
+      display: inline-flex; align-items: center; gap: 0.65rem;
+      background: #25D366; color: #fff; text-decoration: none;
+      padding: 1rem 2.2rem; border-radius: 40px;
+      font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 800;
+      box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .btn-wa-big:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(37,211,102,0.5); }
+    .btn-wa-big svg { width: 22px; height: 22px; fill: #fff; }
+    .btn-form {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--brun3); color: var(--txt); text-decoration: none; border: 1px solid var(--bord);
+      padding: 1rem 2rem; border-radius: 40px;
+      font-family: 'Nunito', sans-serif; font-size: 0.92rem; font-weight: 700;
+      cursor: pointer; transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-form:hover { border-color: var(--rose); background: var(--brun-card); }
+    .contact-infos { display: flex; flex-wrap: wrap; gap: 1.25rem; justify-content: center; }
+    .cinfo { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--soft); font-weight: 600; }
+    .cinfo svg { width: 14px; height: 14px; fill: none; stroke: var(--or); stroke-width: 2.5; }
+
+    /* ======= MODAL ======= */
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px); z-index: 500; align-items: center; justify-content: center; padding: 1rem; }
+    .overlay.show { display: flex; }
+    .modal { background: var(--brun2); border: 1px solid var(--bord); border-radius: 24px; padding: 2rem 1.5rem; width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto; animation: popIn 0.28s ease; }
+    @keyframes popIn { from{opacity:0;transform:scale(0.93) translateY(12px)} to{opacity:1;transform:scale(1) translateY(0)} }
+    .modal-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1.75rem; }
+    .modal-eyebrow { font-size: 0.65rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--or); margin-bottom: 0.3rem; }
+    .modal-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--txt); }
+    .modal-close { width: 32px; height: 32px; background: var(--brun3); border: 1px solid var(--bord); border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--soft); font-size: 1rem; flex-shrink: 0; transition: background 0.2s; }
+    .modal-close:hover { background: var(--brun-card); color: var(--txt); }
+    .form-field { margin-bottom: 1rem; }
+    .form-field label { display: block; font-size: 0.7rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--soft); margin-bottom: 0.4rem; }
+    .form-field input, .form-field select, .form-field textarea { width: 100%; padding: 0.8rem 1rem; background: var(--brun3); border: 1.5px solid var(--bord); border-radius: 12px; color: var(--txt); font-family: 'Nunito', sans-serif; font-size: 0.88rem; font-weight: 500; transition: border-color 0.2s; outline: none; }
+    .form-field input::placeholder, .form-field textarea::placeholder { color: var(--soft); opacity: 0.6; }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--rose); }
+    .form-field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23C4997A' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+    .form-field textarea { resize: vertical; min-height: 85px; }
+    .btn-submit-modal { width: 100%; padding: 0.95rem; background: var(--rose); color: #fff; border: none; border-radius: 40px; font-family: 'Nunito', sans-serif; font-size: 0.95rem; font-weight: 800; cursor: pointer; margin-top: 0.5rem; transition: background 0.2s, transform 0.15s; }
+    .btn-submit-modal:hover { background: var(--rose2); transform: translateY(-1px); }
+
+    /* ======= FOOTER ======= */
+    footer { position: relative; z-index: 1; background: #0F0804; padding: 2.5rem 1.25rem 1.5rem; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 2rem; margin-bottom: 1.5rem; }
+    .footer-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--txt); }
+    .footer-name span { color: var(--rose); font-style: italic; }
+    .footer-tagline { font-size: 0.72rem; color: var(--soft); margin-top: 0.3rem; font-weight: 600; }
+    .footer-links { display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-links a { font-size: 0.82rem; color: var(--soft); text-decoration: none; font-weight: 600; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--rose); }
+    .footer-bottom { border-top: 1px solid var(--bord); padding-top: 1.25rem; text-align: center; font-size: 0.72rem; color: var(--soft); opacity: 0.6; max-width: 1100px; margin: 0 auto; }
+    @media (min-width: 600px) { .footer-inner { grid-template-columns: 2fr 1fr 1fr; } }
+
+    /* ======= RESPONSIVE ======= */
+    @media (max-width: 480px) {
+      .wa-float span { display: none; }
+      .wa-float { padding: 0.85rem; border-radius: 50%; }
+      .products-grid { grid-template-columns: 1fr; }
+      .lome-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 360px) {
+      .hero h1 { font-size: 2rem; }
+      .lome-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- WHATSAPP FLOTTANT -->
+<a href="https://wa.me/22896633523?text=Bonjour%20Mabella'D%C3%A9lices%20!%20Je%20veux%20passer%20une%20commande%20%F0%9F%8E%82" target="_blank" class="wa-float">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span>Commander sur WhatsApp</span>
+</a>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-name">Mabella'<span>Délices</span></div>
+    <div class="nav-logo-sub">Lomé, Togo</div>
+  </a>
+  <div class="nav-location">
+    <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    Lomé
+  </div>
+  <ul class="nav-links">
+    <li><a href="#produits">Nos gâteaux</a></li>
+    <li><a href="#commande">Sur mesure</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="https://wa.me/22896633523" target="_blank" class="btn-nav-wa">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-flag">🇹🇬 Fait à Lomé, pour Lomé</div>
+    <h1>
+      Des gâteaux<br/>
+      qui font <span class="hi">sourire</span><br/>
+      toute la <span class="hi2">famille</span>
+    </h1>
+    <p class="hero-desc">
+      Gâteaux d'anniversaire, de mariage et donuts faits à la main ici à Lomé.
+      <strong>Commande via WhatsApp</strong> — livraison dans tous les quartiers.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/22896633523?text=Bonjour%20!%20Je%20veux%20commander%20un%20g%C3%A2teau" target="_blank" class="btn-rose">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Commander maintenant
+      </a>
+      <a href="#produits" class="btn-brun">Voir les gâteaux</a>
+    </div>
+    <div class="hero-badges">
+      <div class="hbadge active">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Livraison Lomé
+      </div>
+      <div class="hbadge">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Prêt en 48h
+      </div>
+      <div class="hbadge">
+        <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+        Flooz · T-Money
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img
+      src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=800&q=85"
+      alt="Gâteaux Mabella Délices Lomé"
+      class="hero-img-main"
+    />
+    <div class="hero-img-badge">
+      <div class="hib-left">
+        <div class="hib-title">Gâteau d'anniversaire</div>
+        <div class="hib-sub">Personnalisé à votre goût</div>
+      </div>
+      <div class="hib-price">15 000 F</div>
+    </div>
+  </div>
+</section>
+
+<!-- RUBAN -->
+<div class="ribbon">
+  <div class="ribbon-track">
+    <div class="ribbon-item">Gâteaux d'anniversaire <span class="ribbon-dot"></span></div>
+    <div class="ribbon-item">Gâteaux de mariage <span class="ribbon-dot"></span></div>
+    <div class="ribbon-item">Donuts artisanaux <span class="ribbon-dot"></span></div>
+    <div class="ribbon-item">Commandes personnalisées <span class="ribbon-dot"></span></div>
+    <div class="ribbon-item">Livraison à Lomé <span class="ribbon-dot"></span></div>
+    <div class="ribbon-item">Flooz & T-Money acceptés <span class="ribbon-dot"></span></div>
+    <div class="ribbon-item">Gâteaux d'anniversaire <span class="ribbon-dot"></span></div>
+    <div class="ribbon-item">Gâteaux de mariage <span class="ribbon-dot"></span></div>
+    <div class="ribbon-item">Donuts artisanaux <span class="ribbon-dot"></span></div>
+    <div class="ribbon-item">Commandes personnalisées <span class="ribbon-dot"></span></div>
+    <div class="ribbon-item">Livraison à Lomé <span class="ribbon-dot"></span></div>
+    <div class="ribbon-item">Flooz & T-Money acceptés <span class="ribbon-dot"></span></div>
+  </div>
+</div>
+
+<!-- PRODUITS -->
+<section class="section" id="produits">
+  <div class="sec-top">
+    <div class="sec-eyebrow">Nos créations</div>
+    <div class="sec-title">Ce qu'on prépare <span>pour vous</span></div>
+    <div class="sec-sub">Tous nos gâteaux sont faits à la main ici à Lomé. Prix en FCFA, paiement Flooz ou T-Money.</div>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card" onclick="ouvrirCommande('Gâteau d\'anniversaire')">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Gâteau anniversaire" class="product-img"/>
+        <div class="product-ribbon hot">Populaire</div>
+        <div class="product-price-overlay">15 000 F</div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Gâteau d'anniversaire</div>
+        <p class="product-desc">Personnalisé avec le prénom, les couleurs et le thème que vous voulez. Vanille, chocolat ou fraise.</p>
+        <div class="product-footer">
+          <div class="product-price-main">
+            <div class="product-price-amount">15 000 FCFA</div>
+            <div class="product-price-label">à partir de</div>
+          </div>
+          <button class="btn-commander">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Commander
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" onclick="ouvrirCommande('Gâteau de mariage')">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=600&q=80" alt="Gâteau de mariage" class="product-img"/>
+        <div class="product-ribbon special">Mariage</div>
+        <div class="product-price-overlay">45 000 F</div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Gâteau de mariage</div>
+        <p class="product-desc">Un gâteau à plusieurs étages pour votre grand jour. Décoré selon votre thème de mariage.</p>
+        <div class="product-footer">
+          <div class="product-price-main">
+            <div class="product-price-amount">45 000 FCFA</div>
+            <div class="product-price-label">à partir de</div>
+          </div>
+          <button class="btn-commander">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Commander
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" onclick="ouvrirCommande('Donuts')">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80" alt="Donuts artisanaux" class="product-img"/>
+        <div class="product-ribbon new">Nouveau</div>
+        <div class="product-price-overlay">5 000 F</div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Donuts artisanaux</div>
+        <p class="product-desc">Moelleux, glacés et décorés à la main. Box de 6 ou 12. Parfait pour les fêtes et bureaux.</p>
+        <div class="product-footer">
+          <div class="product-price-main">
+            <div class="product-price-amount">5 000 FCFA</div>
+            <div class="product-price-label">box de 6</div>
+          </div>
+          <button class="btn-commander">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Commander
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" onclick="ouvrirCommande('Commande personnalisée')">
+      <div class="product-img-wrap">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80" alt="Commande personnalisée" class="product-img"/>
+        <div class="product-ribbon hot">Sur mesure</div>
+        <div class="product-price-overlay">Sur devis</div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">Commande personnalisée</div>
+        <p class="product-desc">Une idée en tête ? Un thème précis ? Dites-nous tout et on s'en occupe. Budget adapté.</p>
+        <div class="product-footer">
+          <div class="product-price-main">
+            <div class="product-price-amount">Sur devis</div>
+            <div class="product-price-label">budget adapté</div>
+          </div>
+          <button class="btn-commander">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Demander
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION LOMÉ -->
+<div class="lome-section">
+  <div class="lome-inner">
+    <div class="sec-top">
+      <div class="sec-eyebrow">100% local</div>
+      <div class="sec-title">On est <span>de chez vous</span></div>
+      <div class="sec-sub">Mabella'Délices c'est une pâtisserie togolaise, faite à Lomé, pour les familles de Lomé.</div>
+    </div>
+    <div class="lome-grid">
+      <div class="lome-card">
+        <div class="lome-num">100+</div>
+        <div class="lome-label">Commandes livrées à Lomé</div>
+      </div>
+      <div class="lome-card">
+        <div class="lome-num">48h</div>
+        <div class="lome-label">Délai de préparation standard</div>
+      </div>
+      <div class="lome-card">
+        <div class="lome-num">5★</div>
+        <div class="lome-label">Note moyenne de nos clients</div>
+      </div>
+      <div class="lome-card">
+        <div class="lome-num">2</div>
+        <div class="lome-label">Modes de paiement mobile acceptés</div>
+      </div>
+    </div>
+    <div style="margin-top:2rem">
+      <div style="font-size:0.75rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--soft);margin-bottom:0.75rem">Zones de livraison</div>
+      <div class="zones">
+        <div class="zone-tag active"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Tokoin</div>
+        <div class="zone-tag active"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Adawlato</div>
+        <div class="zone-tag active"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Bè</div>
+        <div class="zone-tag active"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Hédzranawoé</div>
+        <div class="zone-tag active"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Agoè</div>
+        <div class="zone-tag active"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Nyékonakpoè</div>
+        <div class="zone-tag active"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Kégué</div>
+        <div class="zone-tag active"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Assigamé</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMMANDE PERSONNALISÉE -->
+<section class="custom-section" id="commande">
+  <div class="custom-inner">
+    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=700&q=80" alt="Commande sur mesure" class="custom-img"/>
+    <div class="custom-body">
+      <div class="sec-eyebrow" style="margin-bottom:0.5rem">Commande sur mesure</div>
+      <div class="sec-title" style="margin-bottom:1rem">Votre idée, <span>on la réalise</span></div>
+      <p>Vous avez une fête à organiser ? Un mariage ? Un baptême ? Dites-nous ce que vous voulez et on s'occupe du reste. Budget grand ou petit, on trouve toujours une solution.</p>
+      <div class="custom-steps">
+        <div class="custom-step">
+          <div class="cstep-num">1</div>
+          <div class="cstep-txt"><strong>Envoyez votre idée</strong>Dites-nous le thème, les couleurs, le nombre de personnes.</div>
+        </div>
+        <div class="custom-step">
+          <div class="cstep-num">2</div>
+          <div class="cstep-txt"><strong>On vous répond en moins de 24h</strong>Avec un devis clair et sans surprise.</div>
+        </div>
+        <div class="custom-step">
+          <div class="cstep-num">3</div>
+          <div class="cstep-txt"><strong>On prépare votre gâteau</strong>À la main, avec soin, prêt pour votre événement.</div>
+        </div>
+        <div class="custom-step">
+          <div class="cstep-num">4</div>
+          <div class="cstep-txt"><strong>Livraison ou retrait</strong>On livre chez vous à Lomé ou vous venez chercher.</div>
+        </div>
+      </div>
+      <a href="https://wa.me/22896633523?text=Bonjour%20!%20Je%20veux%20une%20commande%20personnalis%C3%A9e" target="_blank" class="btn-rose" style="width:fit-content">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Discuter sur WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TEMOIGNAGES -->
+<div class="temoignages-section">
+  <div class="temo-inner">
+    <div class="sec-top">
+      <div class="sec-eyebrow">Avis clients</div>
+      <div class="sec-title">Ce que disent nos <span>clients à Lomé</span></div>
+    </div>
+    <div class="temo-grid">
+      <div class="temo-card">
+        <div class="temo-stars">★★★★★</div>
+        <div class="temo-text">Le gâteau était trop beau et trop bon ! Toute ma famille a adoré. Je recommande vraiment Mabella'Délices pour les anniversaires.</div>
+        <div class="temo-author">
+          <div class="temo-avatar">O</div>
+          <div><div class="temo-name">Oreta</div><div class="temo-lieu">Bè, Lomé</div></div>
+        </div>
+      </div>
+      <div class="temo-card">
+        <div class="temo-stars">★★★★★</div>
+        <div class="temo-text">J'ai commandé les donuts pour mon bureau. Tout le monde a été surpris par la qualité. C'est vraiment fait avec amour ici à Lomé.</div>
+        <div class="temo-author">
+          <div class="temo-avatar">A</div>
+          <div><div class="temo-name">Arthur</div><div class="temo-lieu">Adidogomé, Lomé</div></div>
+        </div>
+      </div>
+      <div class="temo-card">
+        <div class="temo-stars">★★★★★</div>
+        <div class="temo-text">Le gâteau de mariage était exactement comme je l'avais imaginé. Livraison à l'heure, prix raisonnable. Merci Mabella !</div>
+        <div class="temo-author">
+          <div class="temo-avatar">E</div>
+          <div><div class="temo-name">Edwige</div><div class="temo-lieu">Bè, Lomé</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="sec-eyebrow" style="justify-content:center;margin-bottom:0.75rem">Commander maintenant</div>
+  <div class="sec-title" style="text-align:center;margin-bottom:1rem">Prêt à passer <span>votre commande ?</span></div>
+  <p>La façon la plus rapide c'est WhatsApp — on répond en moins de 2 heures. Vous pouvez aussi remplir le formulaire et on vous contacte.</p>
+  <div class="contact-btns">
+    <a href="https://wa.me/22896633523?text=Bonjour%20Mabella'D%C3%A9lices%20!%20Je%20veux%20passer%20une%20commande" target="_blank" class="btn-wa-big">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Commander sur WhatsApp
+    </a>
+    <button class="btn-form" onclick="ouvrirCommande('Commande')">Formulaire de commande</button>
+  </div>
+  <div class="contact-infos">
+    <div class="cinfo"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Lomé, Togo</div>
+    <div class="cinfo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Réponse en moins de 2h</div>
+    <div class="cinfo"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>Flooz · T-Money · Espèces</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-name">Mabella'<span>Délices</span></div>
+      <div class="footer-tagline">Pâtisserie artisanale · Lomé, Togo 🇹🇬</div>
+    </div>
+    <div>
+      <div style="font-size:0.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--soft);margin-bottom:0.6rem;font-weight:800">Navigation</div>
+      <div class="footer-links">
+        <a href="#produits">Nos gâteaux</a>
+        <a href="#commande">Commande sur mesure</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:0.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--soft);margin-bottom:0.6rem;font-weight:800">Produits</div>
+      <div class="footer-links">
+        <a href="#">Gâteaux d'anniversaire</a>
+        <a href="#">Gâteaux de mariage</a>
+        <a href="#">Donuts</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2025 Mabella'Délices · Lomé, Togo · Tous droits réservés</div>
+</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-top">
+      <div>
+        <div class="modal-eyebrow">Passer une commande</div>
+        <div class="modal-title" id="modal-title">Gâteau d'anniversaire</div>
+      </div>
+      <button class="modal-close" onclick="fermer()">✕</button>
+    </div>
+    <div class="form-field"><label>Votre nom</label><input type="text" placeholder="Ex : Ama Koffi"/></div>
+    <div class="form-field"><label>Numéro WhatsApp</label><input type="tel" placeholder="Ex : +228 90 00 00 00"/></div>
+    <div class="form-field">
+      <label>Type de commande</label>
+      <select id="sel-type">
+        <option>Gâteau d'anniversaire</option>
+        <option>Gâteau de mariage</option>
+        <option>Donuts (box de 6)</option>
+        <option>Donuts (box de 12)</option>
+        <option>Commande personnalisée</option>
+      </select>
+    </div>
+    <div class="form-field"><label>Date souhaitée</label><input type="date"/></div>
+    <div class="form-field"><label>Votre quartier à Lomé</label><input type="text" placeholder="Ex : Tokoin, Bè, Adawlato..."/></div>
+    <div class="form-field"><label>Détails de votre commande</label><textarea placeholder="Thème, couleurs, parfum, nombre de personnes, message à écrire..."></textarea></div>
+    <button class="btn-submit-modal" onclick="soumettre()">Envoyer ma commande</button>
+  </div>
+</div>
+
+<script>
+  function ouvrirCommande(p) {
+    document.getElementById('modal-title').textContent = p;
+    const s = document.getElementById('sel-type');
+    for (let i = 0; i < s.options.length; i++) {
+      if (s.options[i].text.toLowerCase().includes(p.toLowerCase().split(' ')[0])) { s.selectedIndex = i; break; }
+    }
+    document.getElementById('overlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function fermer() {
+    document.getElementById('overlay').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  function soumettre() {
+    const btn = document.querySelector('.btn-submit-modal');
+    btn.textContent = 'Commande envoyée ! On vous contacte bientôt.';
+    btn.style.background = '#22C55E';
+    setTimeout(() => { fermer(); btn.textContent = 'Envoyer ma commande'; btn.style.background = ''; }, 2000);
+  }
+  document.getElementById('overlay').addEventListener('click', e => {
+    if (e.target === document.getElementById('overlay')) fermer();
+  });
+</script>
+</body>
+</html>
